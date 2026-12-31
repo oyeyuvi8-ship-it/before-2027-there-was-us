@@ -913,6 +913,191 @@ h1 span{
   cursor: pointer;
   backdrop-filter: blur(8px);
 }
+  /* =================================
+   ANCIENT ROYAL MESSAGE DESIGN
+================================= */
+
+.royal-message {
+  max-width: 520px;
+  padding-top: 35px;
+}
+
+.royal-arrival {
+  color: #e8c98a;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.royal-crown {
+  color: #e8c98a;
+  font-size: 48px;
+  margin: 15px 0;
+}
+
+.royal-message h1 {
+  font-size: 27px;
+  letter-spacing: 3px;
+}
+
+.royal-intro {
+  color: #e8d9ed;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px;
+  margin: 18px 0 30px;
+}
+
+.royal-scroll {
+  position: relative;
+  max-width: 430px;
+  margin: 25px auto;
+  padding: 55px 23px 35px;
+  box-sizing: border-box;
+  color: #4b261c;
+  background:
+    radial-gradient(ellipse at center, #fff0c9, #e7c58e 75%, #b8864b);
+  border: 7px double #a9783e;
+  border-radius: 7px;
+  box-shadow:
+    0 0 30px #d5a65c55,
+    inset 0 0 30px #8b542a44;
+}
+
+.royal-scroll::before,
+.royal-scroll::after {
+  content: "";
+  position: absolute;
+  left: -7px;
+  right: -7px;
+  height: 17px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, #9d6339, #f3d7a0, #9d6339);
+  border: 2px solid #b27b43;
+}
+
+.royal-scroll::before {
+  top: -9px;
+}
+
+.royal-scroll::after {
+  bottom: -9px;
+}
+
+.scroll-ribbon {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 43px;
+  height: 90px;
+  background: linear-gradient(90deg, #790f20, #c52e3e, #790f20);
+  z-index: 1;
+  box-shadow: 0 3px 9px #0005;
+}
+
+.royal-wax {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 65px;
+  height: 65px;
+  margin: -18px auto 25px;
+  border-radius: 50%;
+  color: #f4d59b;
+  font-size: 30px;
+  background: radial-gradient(circle at 35% 30%, #e64b50, #9e1024 70%);
+  border: 3px solid #d7a45b;
+  box-shadow: 0 4px 12px #5b101b66;
+}
+
+.scroll-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #682d22;
+}
+
+.scroll-subheading {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #86573a;
+  margin-bottom: 25px;
+}
+
+.royal-scroll .finale-letter-btn {
+  background: linear-gradient(135deg, #9f1729, #650b1a);
+  color: #ffe8bb;
+  border: 2px solid #d5a45c;
+  box-shadow: 0 4px 15px #68101b55;
+}
+
+.royal-scroll .finale-letter {
+  background: #ffffff38;
+  border: 1px solid #a9783e;
+  color: #49271d;
+  text-align: center;
+  line-height: 1.9;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px;
+}
+
+.royal-scroll .finale-letter p:first-child {
+  color: #762b24;
+  font-size: 23px;
+}
+
+.royal-scroll .finale-letter p:last-child {
+  color: #8c1729;
+  font-weight: bold;
+  font-size: 21px;
+}
+
+@media (max-width: 380px) {
+  .royal-scroll {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+}
+  /* ROYAL LETTER REVEAL */
+
+.royal-scroll {
+  animation: parchmentArrival 1.4s ease both;
+  transform-origin: top center;
+}
+
+@keyframes parchmentArrival {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scaleY(.85);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+.royal-wax {
+  transition: transform .45s ease, opacity .45s ease;
+}
+
+.royal-scroll .finale-letter.show {
+  animation: letterUnfold 1.1s ease both;
+}
+
+@keyframes letterUnfold {
+  from {
+    opacity: 0;
+    transform: scaleY(.2);
+    transform-origin: top;
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+}
 </style>
 </head>
 
@@ -1112,52 +1297,78 @@ document.getElementById('next').scrollIntoView({
 
 </div>
   <!-- NEW YEAR 2027 GRAND FINALE -->
+<!-- ROYAL NEW YEAR MESSAGE -->
 <div class="new-year-finale" id="newYearFinale">
 
   <div class="finale-stars" id="finaleStars"></div>
-<button class="sound-toggle" id="soundToggle"
-  onclick="toggleRoyalSound()">
-  🔊 SOUND ON
-</button>
-  <div class="finale-content">
 
-    <p class="finale-pretitle">A beautiful year comes to an end...</p>
+  <button class="sound-toggle" id="soundToggle"
+    onclick="toggleRoyalSound()">
+    🔊 SOUND ON
+  </button>
 
-    <div class="year-transition">
-      <span>2026</span>
-      <span class="year-arrow">✦</span>
-      <span class="year-2027">2027</span>
-    </div>
+  <div class="finale-content royal-message">
 
-    <div class="finale-crown">♛</div>
+    <p class="royal-arrival">✦ A ROYAL MESSENGER HAS ARRIVED ✦</p>
 
-    <h1>HAPPY NEW YEAR</h1>
-    <h2>2027 ✨</h2>
+    <div class="royal-crown">♛</div>
 
-    <p class="finale-subtitle">
-      15 little moments. One unforgettable year.
+    <h1>A MESSAGE FROM THE KINGDOM</h1>
+
+    <p class="royal-intro">
+      A new chapter in our story awaits...
     </p>
 
-    <button class="finale-letter-btn" onclick="openNewYearLetter()">
-      OPEN YOUR NEW YEAR WISH ♡
-    </button>
+    <div class="royal-scroll">
 
-    <div class="finale-letter" id="finaleLetter">
-      <p>Here's to a new chapter...</p>
-      <p>
-        May 2027 bring beautiful beginnings, countless reasons
-        to smile, unforgettable memories and happiness in every
-        little moment.
+      <div class="scroll-ribbon"></div>
+
+      <div class="royal-wax">♛</div>
+
+      <p class="scroll-heading">
+        A ROYAL PROCLAMATION
       </p>
-      <p>Here's to everything beautiful that awaits. ♡</p>
+
+      <p class="scroll-subheading">
+        By Royal Order · New Year 2027
+      </p>
+
+      <button class="finale-letter-btn" onclick="openNewYearLetter()">
+
+      <div class="finale-letter" id="finaleLetter">
+
+        <p>To the Keeper of Beautiful Memories,</p>
+
+        <p>
+          As the final pages of 2026 turn, a new kingdom of
+          possibilities awaits.
+        </p>
+
+        <p>
+          May the year 2027 bring countless reasons to smile,
+          beautiful beginnings, unforgettable adventures and
+          happiness in the smallest moments.
+        </p>
+
+        <p>
+          Let this new chapter be filled with wonderful memories
+          and moments worth remembering.
+        </p>
+
+        <p>By the wishes of the King ♛</p>
+
+        <p>HAPPY NEW YEAR 2027 ✨</p>
+
+      </div>
     </div>
 
     <button class="finale-replay" onclick="replayNewYearFinale()">
-      ↻ EXPERIENCE THE MAGIC AGAIN
+      ↻ RELIVE THE ROYAL CELEBRATION
     </button>
 
   </div>
 </div>
+  
   <script>
 
 const stars = document.getElementById("stars");
@@ -1423,25 +1634,47 @@ document.addEventListener("keydown", function(e) {
 ================================= */
 
 function openNewYearLetter() {
-  document.getElementById("finaleLetter").classList.add("show");
 
-  document.querySelector(".finale-letter-btn").style.display = "none";
-}
+  const letter = document.getElementById("finaleLetter");
+  const button = document.querySelector(".royal-scroll .finale-letter-btn");
+  const seal = document.querySelector(".royal-wax");
 
-function replayNewYearFinale() {
-  document.getElementById("finaleLetter").classList.remove("show");
+  playRoyalSound("whoosh");
 
-  document.querySelector(".finale-letter-btn").style.display = "inline-block";
-
-  document.getElementById("newYearFinale").classList.remove("active");
+  seal.style.transform = "scale(1.3) rotate(-15deg)";
+  seal.style.opacity = "0";
 
   setTimeout(() => {
-    document.getElementById("newYearFinale").classList.add("active");
+    seal.style.display = "none";
+    button.style.display = "none";
+    letter.classList.add("show");
+    playRoyalSound("celebration");
+  }, 450);
+}
+function replayNewYearFinale() {
 
+  const letter = document.getElementById("finaleLetter");
+  const button = document.querySelector(".royal-scroll .finale-letter-btn");
+  const seal = document.querySelector(".royal-wax");
+  const finale = document.getElementById("newYearFinale");
+
+  letter.classList.remove("show");
+
+  button.style.display = "inline-block";
+
+  seal.style.display = "flex";
+  seal.style.opacity = "1";
+  seal.style.transform = "scale(1) rotate(0deg)";
+
+  finale.classList.remove("active");
+
+  setTimeout(() => {
+    finale.classList.add("active");
     playRoyalSound("celebration");
     createFireworkShow();
   }, 300);
 }
+
     /* =================================
    ROYAL SOUND EFFECT ENGINE
 ================================= */
