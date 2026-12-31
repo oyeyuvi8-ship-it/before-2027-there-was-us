@@ -454,11 +454,6 @@ h1 span{
    MAGICAL 3D INTERACTION EFFECTS
 ================================= */
 
-body {
-  perspective: 1000px;
-  transform-style: preserve-3d;
-}
-
 .star, .photo-card, .open-btn {
   will-change: transform;
 }
@@ -552,6 +547,10 @@ body {
   display: none;
   position: fixed;
   inset: 0;
+    width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  box-sizing: border-box;
   z-index: 10000;
   overflow: hidden;
   background:
