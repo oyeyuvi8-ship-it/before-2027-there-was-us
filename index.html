@@ -780,8 +780,17 @@ body {
       at the one we're leaving behind. ♡
     </p>
 
-    <button class="open-btn" onclick="openMemories()">
-      ✧ &nbsp; Open Our 2026 Memories &nbsp; ❯
+    <button class="open-btn"
+onclick="
+document.getElementById('next').style.display='block';
+this.style.display='none';
+document.querySelector('.bottom').style.display='none';
+document.getElementById('next').scrollIntoView({
+  behavior:'smooth',
+  block:'start'
+});
+">
+  ✧ &nbsp; Open Our 2026 Memories &nbsp; ❯
     </button>
 
     <div class="memory-gallery" id="next">
