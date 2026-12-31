@@ -890,11 +890,53 @@ document.getElementById('next').scrollIntoView({
 
   </main>
 
-  <div class="roses">🌹 ✨ 🌸 ✨ 🌹 ✨ 🌷</div>
+<div class="roses">🌹 ✨ 🌸 ✨ 🌹 ✨ 🌷</div>
 
 </section>
 
-<script>
+
+  <!-- FULLSCREEN MEMORY VIEWER -->
+<div class="memory-viewer" id="memoryViewer">
+
+  <!-- FIREWORKS BACKGROUND -->
+  <div class="fireworks-layer" id="fireworksLayer"></div>
+
+  <!-- CLOSE BUTTON -->
+  <button class="viewer-close"
+          onclick="closeMemoryViewer()">✕</button>
+
+  <!-- PHOTO AND NAVIGATION -->
+  <div class="viewer-content">
+
+    <button class="viewer-arrow"
+            onclick="changeMemory(-1)">❮</button>
+
+    <div class="viewer-photo-wrap">
+      <img id="viewerImage" src="" alt="Our memory">
+    </div>
+
+    <button class="viewer-arrow"
+            onclick="changeMemory(1)">❯</button>
+
+  </div>
+
+  <!-- PHOTO COUNTER -->
+  <div class="viewer-counter" id="viewerCounter">
+    01 / 15
+  </div>
+
+  <p class="viewer-caption">
+    A little piece of our story ✨
+  </p>
+
+  <div class="viewer-decoration">
+    ✦ ✧ ♡ ✧ ✦
+  </div>
+
+</div>
+  
+  <script>
+
 const stars = document.getElementById("stars");
 
 for(let i=0;i<100;i++){
@@ -995,45 +1037,7 @@ document.querySelectorAll(
   element.classList.add("reveal-on-scroll");
   memoryObserver.observe(element);
 });
-  <!-- FULLSCREEN MEMORY VIEWER -->
-<div class="memory-viewer" id="memoryViewer">
 
-  <!-- FIREWORKS BACKGROUND -->
-  <div class="fireworks-layer" id="fireworksLayer"></div>
-
-  <!-- CLOSE BUTTON -->
-  <button class="viewer-close"
-          onclick="closeMemoryViewer()">✕</button>
-
-  <!-- PHOTO AND NAVIGATION -->
-  <div class="viewer-content">
-
-    <button class="viewer-arrow"
-            onclick="changeMemory(-1)">❮</button>
-
-    <div class="viewer-photo-wrap">
-      <img id="viewerImage" src="" alt="Our memory">
-    </div>
-
-    <button class="viewer-arrow"
-            onclick="changeMemory(1)">❯</button>
-
-  </div>
-
-  <!-- PHOTO COUNTER -->
-  <div class="viewer-counter" id="viewerCounter">
-    01 / 15
-  </div>
-
-  <p class="viewer-caption">
-    A little piece of our story ✨
-  </p>
-
-  <div class="viewer-decoration">
-    ✦ ✧ ♡ ✧ ✦
-  </div>
-
-</div>
   /* =================================
    FULLSCREEN MEMORY VIEWER ENGINE
 ================================= */
