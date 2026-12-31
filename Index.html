@@ -1,0 +1,419 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#160e2b">
+<title>Before 2027, There Was Us ✨</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  min-height:100vh;
+  color:#fff0e8;
+  font-family:'DM Sans',sans-serif;
+  background:#160e2b;
+  overflow-x:hidden;
+}
+
+.scene{
+  min-height:100svh;
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:90px 18px 65px;
+  background:
+    radial-gradient(ellipse at 50% 55%,#684078 0%,transparent 48%),
+    radial-gradient(ellipse at 85% 75%,#8b4b81 0%,transparent 35%),
+    linear-gradient(145deg,#100d25,#28183e 50%,#160e2b);
+}
+
+.scene:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  opacity:.45;
+  background:
+    radial-gradient(ellipse at 15% 80%,#c17aa8 0%,transparent 25%),
+    radial-gradient(ellipse at 90% 40%,#8c65a5 0%,transparent 30%);
+  pointer-events:none;
+}
+
+.stars{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+
+.star{
+  position:absolute;
+  width:3px;
+  height:3px;
+  border-radius:50%;
+  background:#fff4d8;
+  box-shadow:0 0 9px 2px #f9d9ff;
+  animation:twinkle 3s ease-in-out infinite;
+}
+
+@keyframes twinkle{
+  0%,100%{opacity:.2;transform:scale(.7)}
+  50%{opacity:1;transform:scale(1.6)}
+}
+
+.moon{
+  position:absolute;
+  width:100px;
+  height:100px;
+  right:9%;
+  top:12%;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#fff4dc,#f2c8bb 65%,#c99bb5);
+  box-shadow:0 0 35px #f8d4c777,0 0 100px #dca9e644;
+}
+
+.moon:after{
+  content:"";
+  position:absolute;
+  width:90px;
+  height:90px;
+  top:-7px;
+  left:24px;
+  border-radius:50%;
+  background:#29183e;
+}
+
+.castle{
+  position:absolute;
+  left:-20px;
+  bottom:23%;
+  width:230px;
+  height:240px;
+  opacity:.72;
+  filter:drop-shadow(0 0 18px #e8a6d9);
+}
+
+.castle-body{
+  position:absolute;
+  bottom:0;
+  left:32px;
+  width:165px;
+  height:125px;
+  background:linear-gradient(90deg,#5d3b76,#b17ba4,#5a376f);
+  border:2px solid #d9a9c6;
+  border-bottom:0;
+  clip-path:polygon(0 25%,50% 0,100% 25%,100% 100%,0 100%);
+}
+
+.castle-tower{
+  position:absolute;
+  bottom:100px;
+  width:55px;
+  height:105px;
+  background:linear-gradient(90deg,#67447e,#c28cae,#684477);
+  border:2px solid #e2b6cf;
+}
+
+.castle-tower:before{
+  content:"";
+  position:absolute;
+  top:-58px;
+  left:-4px;
+  width:59px;
+  height:60px;
+  background:#a86e9a;
+  clip-path:polygon(50% 0,100% 100%,0 100%);
+}
+
+.castle-tower.one{left:8px}
+.castle-tower.two{right:8px;height:130px}
+
+.castle-window{
+  position:absolute;
+  bottom:25px;
+  left:50%;
+  transform:translateX(-50%);
+  width:24px;
+  height:45px;
+  border-radius:15px 15px 0 0;
+  background:#ffe4a4;
+  box-shadow:0 0 20px #ffcf85;
+}
+
+.firework{
+  position:absolute;
+  width:100px;
+  height:100px;
+  border-radius:50%;
+  background:repeating-conic-gradient(
+    from 0deg,
+    transparent 0deg 9deg,
+    #ffb7dc 10deg 11deg,
+    transparent 12deg 20deg
+  );
+  mask-image:radial-gradient(circle,transparent 0 10%,black 13% 65%,transparent 70%);
+  animation:burst 5s ease-in-out infinite;
+  opacity:.55;
+}
+
+.firework.f1{top:5%;left:4%}
+.firework.f2{top:10%;right:28%;transform:scale(.7);animation-delay:2s}
+.firework.f3{top:32%;right:4%;transform:scale(.5);animation-delay:1s}
+
+@keyframes burst{
+  0%,100%{opacity:.15;transform:scale(.5)}
+  50%{opacity:.8;transform:scale(1)}
+}
+
+.lantern{
+  position:absolute;
+  right:3%;
+  bottom:22%;
+  font-size:65px;
+  filter:drop-shadow(0 0 20px #ffc77b);
+}
+
+.roses{
+  position:absolute;
+  bottom:0;
+  left:0;
+  right:0;
+  height:105px;
+  background:linear-gradient(0deg,#28152e,#48244399,transparent);
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-around;
+  font-size:28px;
+  opacity:.8;
+  pointer-events:none;
+}
+
+.content{
+  position:relative;
+  z-index:3;
+  width:100%;
+  max-width:620px;
+  text-align:center;
+  padding:30px 15px;
+}
+
+.music{
+  position:absolute;
+  z-index:5;
+  top:22px;
+  right:18px;
+  border:1px solid #eac99c99;
+  border-radius:30px;
+  padding:10px 15px;
+  color:#f9e7d1;
+  background:#24142caa;
+  font-size:11px;
+  letter-spacing:1px;
+}
+
+.crown{
+  font-size:48px;
+  color:#f4d39b;
+  filter:drop-shadow(0 0 12px #f6c9e8);
+  margin-bottom:14px;
+}
+
+.ornament{
+  color:#e9bd8c;
+  letter-spacing:8px;
+  font-size:18px;
+  margin-bottom:18px;
+}
+
+h1{
+  font-family:'Great Vibes',cursive;
+  font-weight:400;
+  font-size:clamp(57px,13vw,105px);
+  line-height:1.05;
+  color:#ffe6cb;
+  text-shadow:0 0 25px #f5b9d777;
+}
+
+h1 span{
+  display:block;
+  color:#f2b7d6;
+  font-size:.83em;
+}
+
+.underline{
+  font-family:'Cormorant Garamond',serif;
+  font-size:30px;
+  color:#e9c28e;
+  margin:12px 0 18px;
+}
+
+.message{
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;
+  font-style:italic;
+  line-height:1.55;
+  color:#f4dfed;
+  max-width:430px;
+  margin:0 auto 28px;
+}
+
+.open-btn{
+  display:inline-block;
+  padding:17px 25px;
+  border-radius:50px;
+  border:1px solid #ffe1ad;
+  background:linear-gradient(120deg,#f5d6b4,#d9a7cb,#f1d4b1);
+  color:#35203e;
+  font-family:'Cormorant Garamond',serif;
+  font-size:19px;
+  font-weight:600;
+  box-shadow:0 0 25px #f4b8d777,0 0 55px #e6b4d533;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.open-btn:active{transform:scale(.96)}
+
+.next{
+  display:none;
+  margin:28px auto 0;
+  max-width:440px;
+  padding:23px;
+  border:1px solid #e8c5d788;
+  border-radius:20px;
+  background:#241632c9;
+  backdrop-filter:blur(12px);
+  animation:appear 1s ease;
+}
+
+.next h2{
+  font-family:'Great Vibes',cursive;
+  color:#f4c7df;
+  font-size:42px;
+  font-weight:400;
+  margin-bottom:10px;
+}
+
+.next p{
+  font-family:'Cormorant Garamond',serif;
+  font-size:19px;
+  line-height:1.6;
+  color:#f6e4ed;
+}
+
+.bottom{
+  margin-top:36px;
+  font-size:10px;
+  letter-spacing:4px;
+  color:#e9cba8;
+}
+
+@keyframes appear{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@media(max-width:480px){
+  .scene{padding-top:110px;padding-bottom:75px}
+  .moon{width:75px;height:75px;top:12%;right:8%}
+  .moon:after{width:68px;height:68px;left:18px}
+  .castle{transform:scale(.75);transform-origin:bottom left;bottom:20%}
+  .lantern{font-size:43px;bottom:19%}
+  .message{font-size:18px}
+  .content{padding:25px 7px}
+  .crown{font-size:40px}
+  .bottom{letter-spacing:3px}
+}
+</style>
+</head>
+
+<body>
+
+<section class="scene">
+
+  <div class="stars" id="stars"></div>
+  <div class="moon"></div>
+
+  <div class="firework f1"></div>
+  <div class="firework f2"></div>
+  <div class="firework f3"></div>
+
+  <div class="castle">
+    <div class="castle-body">
+      <div class="castle-window"></div>
+    </div>
+    <div class="castle-tower one"></div>
+    <div class="castle-tower two"></div>
+  </div>
+
+  <div class="lantern">🏮</div>
+
+  <div class="music">♫ &nbsp; OUR 2026</div>
+
+  <main class="content">
+
+    <div class="crown">♕</div>
+    <div class="ornament">✧ ───── ✧</div>
+
+    <h1>
+      Before 2027,
+      <span>there was us.</span>
+    </h1>
+
+    <div class="underline">──────── ✦ ────────</div>
+
+    <p class="message">
+      Before another chapter begins,
+      let's take a little moment to look back
+      at the one we're leaving behind. ♡
+    </p>
+
+    <button class="open-btn" onclick="openMemories()">
+      ✧ &nbsp; Open Our 2026 Memories &nbsp; ❯
+    </button>
+
+    <div class="next" id="next">
+      <h2>Our story, one more time...</h2>
+      <p>
+        A year of little moments, shared memories
+        and everything that made 2026 ours.
+        <br><br>
+        Let's revisit it before welcoming
+        a brand-new chapter. ♡
+      </p>
+    </div>
+
+    <div class="bottom">A NEW CHAPTER AWAITS... ✧</div>
+
+  </main>
+
+  <div class="roses">🌹 ✨ 🌸 ✨ 🌹 ✨ 🌷</div>
+
+</section>
+
+<script>
+const stars = document.getElementById("stars");
+
+for(let i=0;i<100;i++){
+  const star=document.createElement("span");
+  star.className="star";
+  star.style.left=Math.random()*100+"%";
+  star.style.top=Math.random()*100+"%";
+  star.style.animationDelay=Math.random()*4+"s";
+  star.style.animationDuration=(2+Math.random()*4)+"s";
+  stars.appendChild(star);
+}
+
+function openMemories(){
+  document.getElementById("next").style.display="block";
+  document.querySelector(".open-btn").style.display="none";
+}
+</script>
+
+</body>
+</html>
