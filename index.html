@@ -450,6 +450,100 @@ h1 span{
     font-size: 16px;
   }
 }
+  /* =================================
+   MAGICAL 3D INTERACTION EFFECTS
+================================= */
+
+body {
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+.star, .photo-card, .open-btn {
+  will-change: transform;
+}
+
+/* Floating ambient sparkles */
+.magic-particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  color: #ffe5a6;
+  font-size: 13px;
+  animation: magicBurst 900ms ease-out forwards;
+  text-shadow: 0 0 10px #ffd77a;
+}
+
+@keyframes magicBurst {
+  0% {
+    opacity: 1;
+    transform: translate3d(0,0,0) scale(.5) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--move-x),var(--move-y),0)
+      scale(1.8) rotate(180deg);
+  }
+}
+
+/* Soft touch ripple */
+.touch-ripple {
+  position: fixed;
+  width: 24px;
+  height: 24px;
+  border: 1px solid rgba(255,220,160,.85);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%,-50%) scale(.3);
+  animation: rippleGlow 700ms ease-out forwards;
+}
+
+@keyframes rippleGlow {
+  to {
+    opacity: 0;
+    transform: translate(-50%,-50%) scale(4);
+  }
+}
+
+/* 3D floating photo cards */
+.photo-card {
+  transform-style: preserve-3d;
+  transition: transform .45s ease, box-shadow .45s ease;
+}
+
+.photo-card.visible {
+  animation: photoFloat 4s ease-in-out infinite;
+}
+
+@keyframes photoFloat {
+  0%,100% { translate: 0 0; }
+  50% { translate: 0 -5px; }
+}
+
+/* Scroll reveal */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(35px) rotateX(8deg) scale(.96);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal-on-scroll.visible {
+  opacity: 1;
+  transform: translateY(0) rotateX(0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .magic-particle, .touch-ripple, .photo-card.visible {
+    animation: none;
+  }
+
+  .reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
 </style>
 </head>
 
@@ -623,6 +717,83 @@ function openMemories(){
     block: "start"
   });
 }
+  /* =================================
+   MAGICAL INTERACTION ENGINE
+================================= */
+
+// Golden particles and ripple on every tap
+document.addEventListener("pointerdown", function(e) {
+
+  const x = e.clientX;
+  const y = e.clientY;
+
+  // Touch ripple
+  const ripple = document.createElement("span");
+  ripple.className = "touch-ripple";
+  ripple.style.left = x + "px";
+  ripple.style.top = y + "px";
+
+  document.body.appendChild(ripple);
+
+  setTimeout(() => ripple.remove(), 750);
+
+  // Golden sparkle burst
+  const symbols = ["✦", "✧", "✨", "⋆", "♡"];
+
+  for (let i = 0; i < 7; i++) {
+    const particle = document.createElement("span");
+
+    particle.className = "magic-particle";
+    particle.textContent =
+      symbols[Math.floor(Math.random() * symbols.length)];
+
+    particle.style.left = x + "px";
+    particle.style.top = y + "px";
+
+    particle.style.setProperty(
+      "--move-x",
+      (Math.random() - 0.5) * 120 + "px"
+    );
+
+    particle.style.setProperty(
+      "--move-y",
+      (Math.random() - 0.5) * 120 + "px"
+    );
+
+    document.body.appendChild(particle);
+
+    setTimeout(() => particle.remove(), 950);
+  }
+});
+
+// Reveal and float photos while scrolling
+const memoryObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+      } else {
+        entry.target.classList.remove("visible");
+      }
+    });
+  },
+  {
+    threshold: 0.15
+  }
+);
+
+// Watch all scrapbook cards
+document.querySelectorAll(".photo-card").forEach((card) => {
+  memoryObserver.observe(card);
+});
+
+// Give the gallery heading a reveal effect
+document.querySelectorAll(
+  ".gallery-title, .gallery-subtitle, .gallery-ending"
+).forEach((element) => {
+  element.classList.add("reveal-on-scroll");
+  memoryObserver.observe(element);
+});
 </script>
 
 </body>
