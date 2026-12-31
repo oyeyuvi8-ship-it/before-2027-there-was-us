@@ -329,6 +329,127 @@ h1 span{
   .crown{font-size:40px}
   .bottom{letter-spacing:3px}
 }
+  /* =================================
+   PINTEREST MEMORY SCRAPBOOK
+================================= */
+
+.memory-gallery {
+  display: none;
+  width: 100%;
+  max-width: 850px;
+  margin: 45px auto 20px;
+  padding: 20px 12px;
+  animation: galleryReveal 1s ease;
+}
+
+@keyframes galleryReveal {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.gallery-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(36px, 8vw, 55px);
+  color: #f5d9ff;
+  text-align: center;
+  text-shadow: 0 0 18px #d69cff;
+  margin-bottom: 8px;
+}
+
+.gallery-subtitle {
+  color: #ead9f5;
+  text-align: center;
+  font-size: 14px;
+  letter-spacing: 1px;
+  margin-bottom: 35px;
+}
+
+.photo-grid {
+  columns: 2;
+  column-gap: 17px;
+}
+
+.photo-card {
+  display: inline-block;
+  width: 100%;
+  margin: 0 0 20px;
+  padding: 9px;
+  background: linear-gradient(145deg, #fff8ff, #ead8f5);
+  border: 1px solid #e8c98a;
+  border-radius: 5px;
+  box-shadow: 0 8px 25px #09001580;
+  break-inside: avoid;
+  transform: rotate(-1.5deg);
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.photo-card:nth-child(even) {
+  transform: rotate(1.8deg);
+}
+
+.photo-card:active {
+  transform: scale(1.03) rotate(0deg);
+}
+
+.photo-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 380px;
+  object-fit: cover;
+  border-radius: 3px;
+}
+
+.photo-card span {
+  display: block;
+  text-align: center;
+  color: #60436e;
+  font-family: 'Great Vibes', cursive;
+  font-size: 19px;
+  padding: 10px 3px 5px;
+}
+
+.gallery-ending {
+  text-align: center;
+  color: #f7d9ff;
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(25px, 6vw, 38px);
+  margin: 45px 5px 20px;
+  text-shadow: 0 0 15px #c98aff;
+}
+
+.gallery-ending p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px;
+  letter-spacing: 1px;
+}
+
+@media (min-width: 650px) {
+  .photo-grid {
+    columns: 3;
+  }
+}
+
+@media (max-width: 360px) {
+  .photo-grid {
+    column-gap: 10px;
+  }
+
+  .photo-card {
+    padding: 6px;
+    margin-bottom: 13px;
+  }
+
+  .photo-card span {
+    font-size: 16px;
+  }
+}
 </style>
 </head>
 
@@ -377,15 +498,97 @@ h1 span{
       ✧ &nbsp; Open Our 2026 Memories &nbsp; ❯
     </button>
 
-    <div class="next" id="next">
-      <h2>Our story, one more time...</h2>
-      <p>
-        A year of little moments, shared memories
-        and everything that made 2026 ours.
-        <br><br>
-        Let's revisit it before welcoming
-        a brand-new chapter. ♡
-      </p>
+    <div class="memory-gallery" id="next">
+
+  <h2 class="gallery-title">Our Little Universe ♡</h2>
+  <p class="gallery-subtitle">
+    Fifteen moments, one beautiful story.
+  </p>
+
+  <div class="photo-grid">
+
+    <div class="photo-card photo-tall">
+      <img src="Pics/Snapchat-708113548.jpg" alt="Our memory 1">
+      <span>One of my favourite moments ♡</span>
+    </div>
+
+    <div class="photo-card">
+      <img src="Pics/IMG-20260823-WA0012.jpg" alt="Our memory 2">
+      <span>Just us ✨</span>
+    </div>
+
+    <div class="photo-card photo-wide">
+      <img src="Pics/Screenshot_20260822-163658.Photos.png" alt="Our memory 3">
+      <span>A moment worth keeping</span>
+    </div>
+
+    <div class="photo-card">
+      <img src="Pics/Screenshot_20261009-142325.Photos.png" alt="Our memory 4">
+      <span>Little pieces of happiness</span>
+    </div>
+
+    <div class="photo-card photo-tall">
+      <img src="Pics/Snapchat-2099757429.jpg" alt="Our memory 5">
+      <span>My favourite kind of memories</span>
+    </div>
+
+    <div class="photo-card">
+      <img src="Pics/Screenshot_20261009-142349.Photos.png" alt="Our memory 6">
+      <span>Forever a favourite ♡</span>
+    </div>
+
+    <div class="photo-card">
+      <img src="Pics/Snapchat-1722778018.jpg" alt="Our memory 7">
+      <span>Us, being us</span>
+    </div>
+
+    <div class="photo-card photo-wide">
+      <img src="Pics/Screenshot_20261009-142034.Photos.png" alt="Our memory 8">
+      <span>Another page in our story</span>
+    </div>
+
+    <div class="photo-card">
+      <img src="Pics/IMG-20260823-WA0005.jpg" alt="Our memory 9">
+      <span>Collected moments ♡</span>
+    </div>
+
+    <div class="photo-card photo-tall">
+      <img src="Pics/Screenshot_20261009-142232.Photos.png" alt="Our memory 10">
+      <span>Through every little moment</span>
+    </div>
+
+    <div class="photo-card">
+      <img src="Pics/Screenshot_20261009-142619.Photos.png" alt="Our memory 11">
+      <span>Something to remember</span>
+    </div>
+
+    <div class="photo-card">
+      <img src="Pics/IMG-20260823-WA0006.jpg" alt="Our memory 12">
+      <span>Our kind of magic ✨</span>
+    </div>
+
+    <div class="photo-card photo-wide">
+      <img src="Pics/Screenshot_20260823-150609.Photos.png" alt="Our memory 13">
+      <span>And the story continues...</span>
+    </div>
+
+    <div class="photo-card">
+      <img src="Pics/IMG_20261008_121741563_HDR.jpg" alt="Our memory 14">
+      <span>A little piece of 2026</span>
+    </div>
+
+    <div class="photo-card photo-tall">
+      <img src="Pics/IMG_20261008_122058936_HDR.jpg" alt="Our memory 15">
+      <span>Before 2027, there was us ♡</span>
+    </div>
+
+  </div>
+
+  <div class="gallery-ending">
+    Thank you for being part of my 2026 ♡
+    <p>Here's to more memories in 2027 ✨</p>
+  </div>
+
     </div>
 
     <div class="bottom">A NEW CHAPTER AWAITS... ✧</div>
@@ -412,6 +615,13 @@ for(let i=0;i<100;i++){
 function openMemories(){
   document.getElementById("next").style.display="block";
   document.querySelector(".open-btn").style.display="none";
+
+  document.querySelector(".bottom").style.display="none";
+
+  document.getElementById("next").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
 }
 </script>
 
